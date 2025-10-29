@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+    }
+    header, footer {
+      background-color: #161A30;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1, footer p {
+      margin: 0;
+    }
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+    }
+    section {
+      margin-bottom: 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #1e3a8a;
+    }
+    .badges, .leaderboard, .history-table {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .badge, .leaderboard-card {
+      background-color: #e0f2f1;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      flex: 1;
+    }
+    .history-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+    .challenge-btn {
+      background-color: #22c55e;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .challenge-btn:hover {
+      background-color: #16a34a;
+    }
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Profile - Leetcode</h1>>
+    <a href="index.html" style="color: white; text-decoration: none; font-weight: 600;">Home</a>
+  </header>
+  <main>
+    <section>
+      <h2>Progress Graphs</h2>
+      <canvas id="progressChart" height="200"></canvas>
+    </section>
+
+    <section>
+      <h2>🏆 Achievements</h2>
+      <div class="badges">
+        <div class="badge">🔥 30-Day Streak</div>
+        <div class="badge">💯 100 Problems Solved</div>
+        <div class="badge">🧠 Mastered Sorting</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🥇 Friend Leaderboard</h2>
+      <div class="leaderboard">
+        <div class="leaderboard-card">Anish 🚀<br>350 pts <br><button class="challenge-btn">Challenge</button></div>
+        <div class="leaderboard-card">Sara 💡<br>290 pts <br><button class="challenge-btn">Challenge</button></div>
+        <div class="leaderboard-card">Ravi 🎯<br>270 pts <br><button class="challenge-btn">Challenge</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Code Submission History</h2>
+      <div class="history-table">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Problem</th><th>Date</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>LeetCode</td><td>Two Sum</td><td>2025-04-01</td><td>✔️ Passed</td></tr>
+            <tr><td>CodeChef</td><td>Chef and Strings</td><td>2025-03-28</td><td>❌ Failed</td></tr>
+            <tr><td>HackerRank</td><td>Compare Triplets</td><td>2025-03-25</td><td>✔️ Passed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 CodeMaster Community</p>
+  </footer>
+  <script>
+    const ctx = document.getElementById('progressChart');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Problems Solved',
+          data: [2, 4, 3, 5, 1, 4, 6],
+          fill: true,
+          borderColor: '#22c55e',
+          backgroundColor: 'rgba(34, 197, 94, 0.2)',
+          tension: 0.4,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            labels: { color: '#1f2937' }
+          }
+        },
+        scales: {
+          y: {
+            ticks: { color: '#1f2937' }
+          },
+          x: {
+            ticks: { color: '#1f2937' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

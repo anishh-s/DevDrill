@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CodeCracker AI Chat</title>
+  <link rel="stylesheet" href="ai.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 600px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #f9fafb;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .input-area button {
+      padding: 0 1.5rem;
+      background: #4f46e5;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .input-area button:hover {
+      background: #4338ca;
+    }
+
+    .message {
+      margin-bottom: 1rem;
+    }
+
+    .user-message {
+      text-align: right;
+      color: #111827;
+    }
+
+    .ai-message {
+      text-align: left;
+      color: #2563eb;
+    }
+
+    .system-message {
+      text-align: center;
+      font-style: italic;
+      color: #9ca3af;
+    }
+
+    .ai-message code {
+      background: #e5e7eb;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .ai-message pre {
+      background: #f3f4f6;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/generative-ai": "https://esm.run/@google/generative-ai"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div id="chat-box" class="chat-box"></div>
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Ask your programming question..." />
+      <button id="send-button">Send</button>
+    </div>
+  </div>
+
+  <script type="module" src="demo1.js"></script>
+</body>
+</html>

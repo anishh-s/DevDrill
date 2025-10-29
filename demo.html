@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Doubt Solver</title>
+  <script type="module">
+    import { pipeline } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.9.0';
+
+    const context = `
+      DSA stands for Data Structures and Algorithms. 
+      Data structures help store and organize data like arrays, linked lists, trees, and graphs. 
+      Algorithms are a set of rules or instructions to solve problems.
+    `;
+
+    let questionAnswerer;
+
+    async function init() {
+      document.getElementById("aiResponse").innerText = "🤖 Loading AI model...";
+      questionAnswerer = await pipeline('question-answering', 'Xenova/distilbert-base-uncased-distilled-squad');
+      document.getElementById("aiResponse").innerText = "🤖 Ask your programming doubt below.";
+    }
+
+    async function getAnswer() {
+      const question = document.getElementById("userDoubt").value;
+      document.getElementById("aiResponse").innerText = "⏳ Thinking...";
+
+      if (!question.trim()) {
+        document.getElementById("aiResponse").innerText = "❗ Please enter a valid question.";
+        return;
+      }
+
+      const result = await questionAnswerer({
+        question: question,
+        context: context
+      });
+
+      document.getElementById("aiResponse").innerText = `💡 ${result.answer}`;
+    }
+
+    window.onload = init;
+    window.getAnswer = getAnswer;
+  </script>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 20px; background: #f9fafb; }
+    textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 10px; padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .response { margin-top: 20px; background: #eef; padding: 15px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI Doubt Solver</h1>
+  <p>Type your programming-related question below:</p>
+  <textarea id="userDoubt" rows="4" placeholder="e.g., What is the full form of DSA?"></textarea><br>
+  <button onclick="getAnswer()">Submit</button>
+
+  <div id="aiResponse" class="response">AI is loading...</div>
+</body>
+</html>

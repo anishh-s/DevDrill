@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Ways to Reach the nth Stair",
+        "difficulty": "Medium",
+        "description": "You are given a staircase with n steps. You can climb 1 or 2 steps at a time. Find the total number of ways to reach the top."
+    },
+    {
+        "title": "Longest Palindrome Substring",
+        "difficulty": "Hard",
+        "description": "Given a string, find the longest palindromic substring in it."
+    },
+    {
+        "title": "Find the Missing Number",
+        "difficulty": "Easy",
+        "description": "Given an array containing n distinct numbers, find the missing number from the range 0 to n."
+    }
+]

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Problem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    header, footer {
+      background-color: #121212;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    .daily-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .problem-box {
+      background-color: #f1f1f1;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    .difficulty {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      font-weight: bold;
+      color: white;
+    }
+    .easy { background-color: #28a745; }
+    .medium { background-color: #ffc107; color: black; }
+    .hard { background-color: #dc3545; }
+    button {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .editor {
+      background: #1e1e1e;
+      color: #f8f8f2;
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: monospace;
+      margin-top: 1rem;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      border: none;
+      background: transparent;
+      color: #f8f8f2;
+      resize: none;
+      font-size: 16px;
+      outline: none;
+    }
+    .editor-buttons {
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+    .editor-buttons button {
+      background-color: #007bff;
+      margin-left: 0.5rem;
+    }
+    .editor-buttons button:hover {
+      background-color: #0069d9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Coding Challenge</h1>
+    <p>Sharpen your skills one problem at a time!</p>
+    <a href="index.html" class="btn">Back to Home</a>
+  </header>
+
+  <div class="container">
+    <div class="daily-header">
+      <h2>Problem of the Day</h2>
+      <p><strong>Date:</strong> <span id="today"></span></p>
+    </div>
+
+    <div class="problem-box">
+      <h3>Two Sum</h3>
+      <p><span class="difficulty easy">Easy</span></p>
+      <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return indices of the two numbers such that they add up to <code>target</code>.</p>
+      <p>You may assume that each input would have exactly one solution, and you may not use the same element twice.</p>
+      <p>You can return the answer in any order.</p>
+    </div>
+
+    <div class="editor">
+      <label for="code"><strong>Write Your Code Below:</strong></label>
+      <textarea id="code" placeholder="// Your solution here in JavaScript..."></textarea>
+      <div class="editor-buttons">
+        <button onclick="runCode()">Run</button>
+        <button onclick="markSolved()">Mark as Solved</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Practice Coding Problems | Daily Challenge</p>
+  </footer>
+
+  <script>
+    document.getElementById("today").textContent = new Date().toDateString();
+
+    function runCode() {
+      const code = document.getElementById("code").value;
+      try {
+        const output = eval(code);
+        alert("Code ran successfully!\nOutput: " + output);
+      } catch (e) {
+        alert("Error: " + e.message);
+      }
+    }
+
+    function markSolved() {
+      alert('✅ Problem marked as solved!');
+    }
+  </script>
+</body>
+</html>

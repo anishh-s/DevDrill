@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem of the Day | Practice Coding</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #0d1117;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 85%;
+            margin: auto;
+            padding: 30px;
+            margin-top: 200px;
+        }
+        .daily-problem {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        .daily-problem:hover {
+            transform: scale(1.02);
+        }
+        .problem-info h2 {
+            margin: 0;
+        }
+        .tags {
+            margin-top: 10px;
+        }
+        .tag {
+            background: #ff7b00;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin-right: 6px;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        .previous-problems {
+            margin-top: 40px;
+        }
+        .previous-problems h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .problem-card {
+            background: #161b22;
+            padding: 18px;
+            margin-top: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+        .solve-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .solve-btn:hover {
+            background: #218838;
+        }
+        .streak-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #161b22;
+            border-radius: 12px;
+            box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+        }
+        .quote-section {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 20px;
+            font-style: italic;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" style="text-align: center; padding: 20px; background: #161b22;">
+        <h1 style="margin: 0; font-size: 32px;">One Problem of the Day</h1>
+        <p>Sharpen your coding skills with a new challenge every day!</p>
+        <a href="index.html" class="btn">Back to Home</a>
+    </header>
+
+    <div class="container">
+        <!-- Problem of the Day Section -->
+        <div class="daily-problem">
+            <div class="problem-info">
+                <h2>Problem of the Day</h2>
+                <h3 id="problem-title">Loading problem...</h3>
+                <p id="problem-description">Please wait...</p>
+                <p><strong>Difficulty:</strong> <span id="problem-difficulty">-</span></p>
+                <div class="tags" id="problem-tags">
+                    <span class="tag">Loading...</span>
+                </div>
+            </div>
+            <div class="timer" id="timer">10:00</div>
+            <button class="solve-btn">Solve Problem</button>
+        </div>
+
+        <!-- Streak Tracker -->
+        <section class="streak-section">
+            <h2>🔥 Your Streak</h2>
+            <p id="streak-count" style="font-size: 24px; font-weight: bold;">Current Streak: 0 Days</p>
+            <button id="increase-streak" class="solve-btn">Mark as Done ✅</button>
+        </section>
+
+        <!-- Previous Problems -->
+        <div class="previous-problems">
+            <h2>Previous Problems</h2>
+            <div class="problem-card">
+                <div>
+                    <strong>Edit Distance</strong>
+                    <div class="tags">
+                        <span class="tag">Amazon</span>
+                        <span class="tag">Microsoft</span>
+                    </div>
+                </div>
+                <button class="solve-btn">Solve Problem</button>
+            </div>
+
+            <div class="problem-card">
+                <div>
+                    <strong>Palindrome Substrings</strong>
+                    <div class="tags">
+                        <span class="tag">Morgan Stanley</span>
+                        <span class="tag">Amazon</span>
+                    </div>
+                </div>
+                <button class="solve-btn">Solve Problem</button>
+            </div>
+        </div>
+
+        <!-- Motivational Quotes -->
+        <section class="quote-section">
+            <h2>🔥 Stay Motivated</h2>
+            <p id="quote-display">"Keep pushing forward, success is closer than you think!"</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

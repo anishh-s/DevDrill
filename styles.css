@@ -1,0 +1,1313 @@
+/* Base styles */
+:root {
+    --primary-color: #10B981;
+    --primary-hover: #059669;
+    --text-color: #1F2937;
+    --text-light: #6B7280;
+    --bg-color: #FFFFFF;
+    --bg-light: #F9FAFB;
+    --bg-dark: #1F2937;
+    --card-bg: #F3F4F6;
+    --dark-card-bg: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-600: #4B5563;
+    --gray-300: #D1D5DB;
+    --gray-50: #F9FAFB;
+}
+
+.dark {
+    --text-color: #F9FAFB;
+    --text-light: #D1D5DB;
+    --bg-color: #1F2937;
+    --bg-light: #374151;
+    --card-bg: #374151;
+
+    background-color: #121212;
+    color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-light);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header */
+header {
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 50;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.desktop-menu {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.desktop-menu a {
+    color: var(--text-light);
+}
+
+#darkModeToggle {
+    color: var(--text-light);
+}
+
+#darkModeToggle:hover {
+    color: var(--primary-color);
+}
+
+#sun-icon {
+    display: none;
+}
+
+.dark #sun-icon {
+    display: inline-block;
+}
+
+.dark #moon-icon {
+    display: none;
+}
+
+.login-link {
+    color: var(--primary-color);
+}
+
+.signup-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.signup-btn:hover {
+    background-color: var(--primary-hover);
+    color: white;
+}
+
+.mobile-menu-btn {
+    font-size: 1.5rem;
+    color: var(--text-light);
+}
+
+@media (min-width: 768px) {
+    .desktop-menu {
+        display: flex;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+    }
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: none;
+    background-color: var(--bg-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu.active {
+    display: block;
+}
+
+.mobile-menu-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.mobile-menu-content a {
+    color: var(--text-light);
+    display: block;
+}
+
+.mobile-login {
+    color: var(--primary-color) !important;
+}
+
+.mobile-signup {
+    background-color: var(--primary-color);
+    color: white !important;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* Hero Section */
+.hero-bg {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding-top: 4rem;
+}
+
+.hero-bg h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.hero-bg p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-hover);
+    color: white;
+}
+
+@media (min-width: 768px) {
+    .hero-bg h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-bg p {
+        font-size: 1.5rem;
+    }
+}
+
+/* Platforms Section */
+.platforms-section {
+    padding: 5rem 0;
+    background-color: var(--bg-color);
+}
+
+.platforms-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.platforms-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.platform-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.platform-card:hover {
+    transform: translateY(-5px);
+}
+
+.platform-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.platform-icon i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.platform-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.platform-card p {
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.platform-card a {
+    display: block;
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 0.5rem 0;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.platform-card a:hover {
+    background-color: var(--primary-hover);
+}
+
+@media (min-width: 768px) {
+    .platforms-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Recommendations Section */
+.recommendations-section {
+    padding: 5rem 0;
+    background-color: var(--gray-900);
+    color: white;
+}
+
+.recommendations-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.recommendations-section > .container > p {
+    text-align: center;
+    font-size: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.recommendations-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.recommendation-card {
+    background-color: var(--gray-800);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+}
+
+.recommendation-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.recommendation-icon i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.recommendation-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.recommendation-card p {
+    color: #D1D5DB;
+    text-align: center;
+}
+
+.recommendations-cta {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.recommendations-cta button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1.125rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.recommendations-cta button:hover {
+    background-color: var(--primary-hover);
+}
+
+@media (min-width: 768px) {
+    .recommendations-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Daily Challenge Section */
+.daily-challenge-section {
+    padding: 5rem 0;
+    background-color: #ECFDF5;
+    transition: background-color 0.3s ease;
+}
+
+/* Dark Mode for Daily Challenge Section */
+[data-theme="dark"] .daily-challenge-section {
+    background-color: #121212;
+}
+
+.daily-challenge-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #000;
+    transition: color 0.3s ease;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .daily-challenge-section h2 {
+    color: #ffffff;
+}
+
+.challenge-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.challenge-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .challenge-card {
+    background-color: #000000;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+}
+
+.challenge-card:hover {
+    transform: scale(1.02);
+}
+
+.challenge-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.challenge-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #000;
+    transition: color 0.3s ease;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .challenge-card h3 {
+    color: #ffffff;
+}
+
+.challenge-card p {
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    transition: color 0.3s ease;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .challenge-card p {
+    color: #b3b3b3;
+}
+
+.challenge-card button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.challenge-card button:hover {
+    background-color: var(--primary-hover);
+}
+
+@media (min-width: 768px) {
+    .challenge-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Categories Section */
+.categories-section {
+    padding: 5rem 0;
+    background-color: var(--bg-color);
+}
+
+.categories-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.categories-list {
+    max-width: 768px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.category-button {
+    width: 100%;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+}
+
+.category-button:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.category-button h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.category-button p {
+    color: var(--text-light);
+}
+
+/* About Section */
+.about-section {
+    padding: 5rem 0;
+    background-color: var(--bg-light);
+}
+
+.about-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.about-section p {
+    max-width: 768px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 5rem 0;
+    background-color: var(--gray-900);
+    color: white;
+}
+
+.contact-section h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.contact-form {
+    max-width: 32rem;
+    margin: 0 auto;
+    background-color: var(--bg-color);
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--gray-300);
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.contact-form button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 0;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Footer */
+footer {
+    background-color: var(--gray-800);
+    padding: 2rem 0;
+    text-align: center;
+    color: white;
+}
+
+/* Dark mode styles */
+.dark body {
+    background-color: var(--bg-dark);
+    color: white;
+}
+
+.dark header {
+    background-color: var(--gray-800);
+}
+
+.dark .mobile-menu {
+    background-color: var(--gray-800);
+}
+
+.dark .platform-card {
+    background-color: var(--dark-card-bg);
+}
+
+.dark .category-button {
+    background-color: var(--dark-card-bg);
+}
+
+.dark .about-section {
+    background-color: var(--gray-900);
+}
+
+.dark .contact-form {
+    background-color: var(--gray-800);
+}
+
+.dark .form-group input,
+.dark .form-group textarea {
+    background-color: var(--gray-700);
+    border-color: var(--gray-600);
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.header {
+    background-color: #121212;
+    color: white;
+    padding: 50px 20px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.header p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #22c55e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #1a9e4a;
+}
+
+/* Topics Section (Now right after header) */
+.topics-section {
+    background: #f4f4f4;
+    padding: 50px 20px;
+    margin-top: 200px; /* Adjust spacing */
+}
+
+.topics-section h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Card Layout */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #555;
+    margin: 10px 0;
+}
+
+/* Footer */
+.footer {
+    background-color: #121212;
+    color: white;
+    padding: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+
+
+
+
+
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.header {
+    background-color: #121212;
+    color: white;
+    padding: 50px 20px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.header p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #22c55e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #1a9e4a;
+}
+
+/* Topics Section */
+.topics-section {
+    background: #f4f4f4;
+    padding: 50px 20px;
+    margin-top: 200px; /* Adjust spacing */
+}
+
+.topics-section h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Card Layout */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #555;
+    margin: 10px 0;
+}
+
+/* Footer */
+.footer {
+    background-color: #121212;
+    color: white;
+    padding: 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #222;
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Header */
+.header {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.header p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.home-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Topics Section */
+.topics {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 200px;
+}
+
+.topics h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card select {
+    padding: 5px;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.explore-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Footer */
+.footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px;
+}
+
+
+
+
+
+
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Header */
+.header {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.header h1 {
+    font-size: 36px;  /* Slightly bigger heading */
+    font-weight: bold;
+}
+
+.header p {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.home-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background-color: #218838;
+}
+
+/* Form Section */
+.form-section {
+    text-align: center;
+    background-color: #dff0d8;
+    padding: 80px 0;  /* More padding */
+    margin-top: 200px;
+}
+
+.form-section h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+/* EVEN BIGGER FORM CONTAINER */
+.form-container {
+    background: white;
+    width: 600px;  /* Increased width */
+    padding: 40px;  /* More padding */
+    border-radius: 15px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    margin: 40px auto;
+}
+
+form label {
+    font-size: 20px;  /* Bigger labels */
+    font-weight: bold;
+    display: block;
+    margin-top: 16px;
+}
+
+form select, form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 18px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+}
+
+form textarea {
+    height: 120px;
+}
+
+/* EVEN BIGGER BUTTON */
+.submit-btn {
+    background-color: #111;
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 24px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #333;
+}
+
+/* Footer */
+.footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 24px 0;
+    margin-top: 80px;
+    font-size: 18px;
+}
+
+
+
+
+
+
+
+
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+.dark-mode {
+    background-color: #222;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #111;
+    padding: 16px 0;
+    text-align: center;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline;
+    margin: 0 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.nav-links .active {
+    font-weight: bold;
+    border-bottom: 3px solid white;
+}
+
+/* Dark Mode Toggle */
+#darkModeToggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+/* Header */
+.header {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 50px 0;
+}
+
+/* Goal Section */
+.goal-section {
+    text-align: center;
+    background-color: #e8f5e9;
+    padding: 60px 0;
+    margin-top: 200px;
+}
+
+.goal-container {
+    background: white;
+    width: 550px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    margin: 30px auto;
+}
+
+form label {
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    margin-top: 12px;
+}
+
+form select, form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+}
+
+form input {
+    height: 40px;
+}
+
+form textarea {
+    height: 100px;
+}
+
+.goal-btn {
+    background-color: #111;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.goal-btn:hover {
+    background-color: #333;
+}
+
+/* Progress Bar */
+#progress {
+    width: 100%;
+}
+
+#progress-text {
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Daily Challenge & Quote */
+.daily-challenge, .quote-section {
+    text-align: center;
+    padding: 50px 0;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* Footer */
+.footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}

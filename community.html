@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community | DevDrill</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .animate-marquee {
+      animation: marquee 25s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+  <!-- Header -->
+  <!-- <header class="bg-blue-700 text-white py-4 shadow-md flex justify-between items-center px-6">
+    <h1 class="text-2xl font-bold">DevDrill Community</h1>
+    <button onclick="document.documentElement.classList.toggle('dark')" class="bg-white text-blue-700 px-3 py-1 rounded shadow text-sm font-medium">🌙 Toggle Theme</button>
+  </header> -->
+
+  <!-- Header -->
+<header class="bg-black text-white py-4 shadow-md flex justify-between items-center px-6">
+    <h1 class="text-2xl font-bold">DevDrill Community</h1>
+    <div class="flex gap-3">
+      <a href="/index.html" class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-md text-sm font-medium shadow">
+        Home
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- News Ticker -->
+    <section class="relative overflow-hidden mb-8">
+      <h2 class="text-xl font-bold mb-4 text-blue-700 dark:text-blue-300">Latest News & Announcements</h2>
+      <div class="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg shadow-md overflow-hidden">
+        <div class="animate-marquee whitespace-nowrap space-x-12 flex">
+          <div class="flex items-center gap-2"><span>🧠</span> AI-powered suggestions now live!</div>
+          <div class="flex items-center gap-2"><span>🏆</span> May Code Contest is open – Register now!</div>
+          <div class="flex items-center gap-2"><span>🎯</span> Daily Streak feature launched 🔥</div>
+          <div class="flex items-center gap-2"><span>💡</span> New blog: "Mastering DP in 5 steps"</div>
+          <div class="flex items-center gap-2"><span>🚀</span> AlgoExpo hits 10K users 🎉</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div class="mb-6">
+      <input type="text" id="searchInput" placeholder="Search community posts..." class="w-full p-3 border rounded text-sm bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
+    </div>
+
+    <!-- Tag Filters -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="filterTag('All')" class="bg-gray-200 dark:bg-gray-700 px-3 py-1 text-sm rounded">All</button>
+      <button onclick="filterTag('DP')" class="bg-blue-100 dark:bg-blue-800 px-3 py-1 text-sm rounded">DP</button>
+      <button onclick="filterTag('Greedy')" class="bg-green-100 dark:bg-green-800 px-3 py-1 text-sm rounded">Greedy</button>
+      <button onclick="filterTag('Graph')" class="bg-yellow-100 dark:bg-yellow-800 px-3 py-1 text-sm rounded">Graph</button>
+    </div>
+
+    <!-- Top Contributors -->
+    <section class="mb-8">
+      <h2 class="text-xl font-bold mb-4 text-green-700 dark:text-green-300">Top Contributors This Week</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+          <p class="font-bold text-blue-600 dark:text-blue-300">@CodeNinja</p>
+          <p class="text-sm text-gray-500">XP: 520</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+          <p class="font-bold text-blue-600 dark:text-blue-300">@AlgoQueen</p>
+          <p class="text-sm text-gray-500">XP: 470</p>
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
+          <p class="font-bold text-blue-600 dark:text-blue-300">@BugHunter</p>
+          <p class="text-sm text-gray-500">XP: 455</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poll Section -->
+    <section class="mb-8">
+      <h2 class="text-xl font-bold mb-4 text-purple-700 dark:text-purple-300">Community Poll</h2>
+      <div class="bg-white dark:bg-gray-800 p-5 rounded shadow">
+        <p class="mb-2">What topic should our next live workshop cover?</p>
+        <div class="space-y-2">
+          <button onclick="votePoll(this)" data-value="DP" class="block w-full bg-gray-200 dark:bg-gray-700 text-left px-4 py-2 rounded hover:bg-blue-300 dark:hover:bg-blue-600">Dynamic Programming</button>
+          <button onclick="votePoll(this)" data-value="Graphs" class="block w-full bg-gray-200 dark:bg-gray-700 text-left px-4 py-2 rounded hover:bg-blue-300 dark:hover:bg-blue-600">Graph Algorithms</button>
+          <button onclick="votePoll(this)" data-value="SystemDesign" class="block w-full bg-gray-200 dark:bg-gray-700 text-left px-4 py-2 rounded hover:bg-blue-300 dark:hover:bg-blue-600">System Design</button>
+        </div>
+        <p class="mt-3 text-sm text-green-500 hidden" id="pollThanks">Thanks for voting!</p>
+      </div>
+    </section>
+
+    <!-- Post Feed -->
+    <!-- <div id="postFeed" class="space-y-6">
+      <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow post" data-tags="DP">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-gray-400"></div>
+          <div class="w-full">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-blue-700 dark:text-blue-300">Coder_101</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">🕓 2 hours ago</p>
+              </div>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed">What's the best way to approach dynamic programming problems? Memoization still confuses me a bit.</p>
+            <div class="flex gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400 items-center">
+              <button onclick="likePost(this)" class="hover:text-blue-600">👍 <span class="like-count">0</span></button>
+              <button onclick="toggleComment(this)" class="hover:text-blue-600">💬 Comment</button>
+              <button class="hover:text-blue-600">🔖 Save</button>
+            </div>
+            <div class="hidden mt-3">
+              <input type="text" placeholder="Write a comment..." class="w-full p-2 border rounded text-sm bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main> -->
+
+
+
+<!-- Post Section -->
+<div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow mb-6">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-full bg-blue-300"></div>
+      <div class="w-full">
+        <textarea id="postInput" rows="3" placeholder="Share your thoughts, questions, or tips..." class="w-full bg-gray-100 dark:bg-gray-700 p-3 rounded-md border border-gray-300 dark:border-gray-600 text-sm resize-none"></textarea>
+        <div class="flex justify-end mt-2">
+          <button onclick="addPost()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded-md font-semibold text-sm">Post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Post Feed -->
+  <div id="postFeed" class="space-y-6">
+    <!-- Initial Post -->
+    <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-gray-400"></div>
+        <div class="w-full">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="font-semibold text-blue-700 dark:text-blue-300">Coder_101</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago</p>
+            </div>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed">What's the best way to approach dynamic programming problems? Memoization still confuses me a bit.</p>
+          <div class="flex gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
+            <button class="like-btn hover:text-blue-600" data-liked="false">👍 <span class="like-count">12</span></button>
+            <button class="hover:text-blue-600">💬 4 Comments</button>
+            <button class="hover:text-blue-600">🔖 Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-gray-400"></div>
+          <div class="w-full">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="font-semibold text-blue-700 dark:text-blue-300">Coder_101</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago</p>
+              </div>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed">What's the best way to approach dynamic programming problems? Memoization still confuses me a bit.</p>
+            <div class="flex gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
+              <button class="like-btn hover:text-blue-600" data-liked="false">👍 <span class="like-count">12</span></button>
+              <button class="hover:text-blue-600">💬 4 Comments</button>
+              <button class="hover:text-blue-600">🔖 Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script>
+    // Like Button Handler
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.like-btn')) {
+        const btn = e.target.closest('.like-btn');
+        const countSpan = btn.querySelector('.like-count');
+        let liked = btn.getAttribute('data-liked') === 'true';
+        let count = parseInt(countSpan.textContent);
+  
+        if (liked) {
+          count--;
+          btn.setAttribute('data-liked', 'false');
+          btn.classList.remove('text-blue-600', 'text-purple-600');
+        } else {
+          count++;
+          btn.setAttribute('data-liked', 'true');
+          btn.classList.add('text-blue-600');
+        }
+  
+        countSpan.textContent = count;
+      }
+    });
+  
+    // Add New Post
+    function addPost() {
+      const input = document.getElementById("postInput");
+      const text = input.value.trim();
+      if (text === "") return;
+  
+      const postHTML = `
+        <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-purple-400"></div>
+            <div class="w-full">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="font-semibold text-purple-700 dark:text-purple-300">You</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">🕓 just now</p>
+                </div>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed">${text}</p>
+              <div class="flex gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
+                <button class="like-btn hover:text-purple-600" data-liked="false">👍 <span class="like-count">0</span></button>
+                <button class="hover:text-purple-600">💬 0 Comments</button>
+                <button class="hover:text-purple-600">🔖 Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+  
+      const feed = document.getElementById("postFeed");
+      feed.insertAdjacentHTML("afterbegin", postHTML);
+      input.value = "";
+    }
+  </script>
+
+
+
+
+
+
+
+  <script>
+    function likePost(btn) {
+      const countSpan = btn.querySelector('.like-count');
+      let count = parseInt(countSpan.textContent);
+      count++;
+      countSpan.textContent = count;
+    }
+
+    function toggleComment(btn) {
+      const commentBox = btn.closest('div').parentElement.querySelector('div.hidden');
+      commentBox.classList.toggle('hidden');
+    }
+
+    function votePoll(btn) {
+      document.getElementById('pollThanks').classList.remove('hidden');
+    }
+
+    function filterTag(tag) {
+      const posts = document.querySelectorAll('.post');
+      posts.forEach(post => {
+        const tags = post.dataset.tags;
+        post.style.display = (tag === 'All' || tags.includes(tag)) ? 'block' : 'none';
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const keyword = this.value.toLowerCase();
+      const posts = document.querySelectorAll('.post');
+      posts.forEach(post => {
+        post.style.display = post.textContent.toLowerCase().includes(keyword) ? 'block' : 'none';
+      });
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+</body>
+</html>

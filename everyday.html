@@ -1,0 +1,475 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday Goal | Practice Coding</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body> -->
+
+    <!-- Navigation Bar -->
+    <!-- <nav class="navbar">
+        <a href="index.html" class="nav-logo">Practice Coding</a>
+        <ul class="nav-links">
+            <li><a href="leetcode.html">LeetCode</a></li>
+            <li><a href="codechef.html">CodeChef</a></li>
+            <li><a href="hackerrank.html">HackerRank</a></li>
+            <li><a href="everyday.html" class="active">Everyday Goal</a></li>
+        </ul>
+        <button id="darkModeToggle">🌙</button>
+    </nav> -->
+
+    <!-- Header Section -->
+    <!-- <header class="header">
+        <h1>Everyday Coding Goals</h1>
+        <p>Track your progress and stay consistent!</p>
+        <a href="index.html" class="btn">Back to Home</a>
+    </header> -->
+
+    <!-- Daily Challenge -->
+    <!-- <section class="daily-challenge">
+        <h2>💡 Today's Challenge</h2>
+        <p id="challenge-text">Click below to get a coding problem</p>
+        <button id="generate-challenge">Generate Challenge</button>
+    </section> -->
+
+    <!-- Goal Setting Section -->
+    <!-- <section class="goal-section">
+        <h2>Set Your Daily Goal</h2>
+
+        <div class="goal-container">
+            <form>
+                <label for="platform">Preferred Platform:</label>
+                <select id="platform" name="platform">
+                    <option>LeetCode</option>
+                    <option>CodeChef</option>
+                    <option>HackerRank</option>
+                </select>
+
+                <label for="topic">Choose a Topic:</label>
+                <select id="topic" name="topic">
+                    <option>Arrays</option>
+                    <option>Dynamic Programming</option>
+                    <option>Sorting</option>
+                    <option>Recursion</option>
+                    <option>Graphs</option>
+                </select>
+
+                <label for="problems">Problems to Solve Today:</label>
+                <input type="number" id="problems" name="problems" min="1" max="10" value="1">
+
+                <label for="progress">Your Progress:</label>
+                <input type="range" id="progress" min="0" max="100" value="0">
+                <p id="progress-text">0% Completed</p>
+
+                <label for="notes">Notes (Optional):</label>
+                <textarea id="notes" name="notes" placeholder="Write any notes..."></textarea>
+
+                <button type="submit" class="goal-btn">Set Goal</button>
+            </form>
+        </div>
+    </section> -->
+
+    <!-- Motivational Quotes -->
+    <!-- <section class="quote-section">
+        <h2>🔥 Stay Motivated</h2>
+        <p id="quote">Click below for a motivational quote</p>
+        <button id="generate-quote">Get Quote</button>
+    </section> -->
+
+    <!-- Footer -->
+    <!-- <footer class="footer">
+        <p>© 2025 Practice Coding Problems | Everyday Goals</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Everyday Goal | Practice Coding</title>
+  <script type="module" src="setgoal-firebase.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f6fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #161A30;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      color: #d1d5db;
+    }
+
+    .btn {
+      background-color: #00B894;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #019870;
+    }
+
+    section {
+      padding: 2rem 1rem;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .daily-challenge,
+    .goal-section,
+    .quote-section {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 2rem;
+    }
+
+    #generate-challenge,
+    .goal-btn,
+    #generate-quote {
+      background-color: #00B894;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #generate-challenge:hover,
+    .goal-btn:hover,
+    #generate-quote:hover {
+      background-color: #019870;
+    }
+
+    .goal-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    select, input[type="number"], input[type="range"], textarea {
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    #progress-text {
+      font-weight: bold;
+      color: #00B894;
+    }
+
+    .quote-section {
+      text-align: center;
+    }
+
+    .quote-box {
+      background-color: #fefefe;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.2rem;
+    }
+
+    #quote-text {
+      font-size: 1.3rem;
+      color: #161A30;
+    }
+
+    #quote-author {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: #555;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #161A30;
+      color: white;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+  </style>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTX8ey_Qh2abC09fP4DVD6yPh28MByR0M",
+      authDomain: "codepracticeproject.firebaseapp.com",
+      projectId: "codepracticeproject",
+      storageBucket: "codepracticeproject.appspot.com",
+      messagingSenderId: "110796993839",
+      appId: "1:110796993839:web:e1184ecd7a5e2fbbe3ddda"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Everyday Coding Goals</h1>
+    <p>Track your progress and stay consistent!</p>
+    <a href="index.html" class="btn">Back to Home</a>
+  </header>
+
+  <!-- Daily Challenge -->
+  <section class="daily-challenge">
+    <h2>💡 Today's Challenge</h2>
+    <p id="challenge-text">Click below to get a coding problem</p>
+    <button id="generate-challenge">Generate Challenge</button>
+  </section>
+
+  <!-- Goal Setting Section -->
+  <section class="goal-section">
+    <h2>Set Your Daily Goal</h2>
+    <div class="goal-container">
+      <form>
+        <label for="platform">Preferred Platform:</label>
+        <select id="platform" name="platform">
+          <option>LeetCode</option>
+          <option>CodeChef</option>
+          <option>HackerRank</option>
+        </select>
+
+        <label for="topic">Choose a Topic:</label>
+        <select id="topic" name="topic">
+          <option>Arrays</option>
+          <option>Dynamic Programming</option>
+          <option>Sorting</option>
+          <option>Recursion</option>
+          <option>Graphs</option>
+        </select>
+
+        <label for="problems">Problems to Solve Today:</label>
+        <input type="number" id="problems" name="problems" min="1" max="10" value="1">
+
+        
+
+        <label for="progress">Your Progress:</label>
+        <input type="range" id="progress" min="0" max="100" value="0">
+        <p id="progress-text">0% Completed</p>
+
+        <label for="notes">Notes (Optional):</label>
+        <textarea id="notes" name="notes" placeholder="Write any notes..."></textarea>
+
+        <!-- <button type="submit" class="goal-btn">Set Goal</button> -->
+
+
+        <form id="goalForm">
+          <!-- The rest of your form fields -->
+          <button type="submit" class="goal-btn">Set Goal</button>
+        </form>
+
+
+
+
+      </form>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <section class="goal-feed-section">
+    <h2 class="text-center text-xl font-semibold mb-4">Community Daily Goals</h2>
+    <div id="goalFeed" class="container mx-auto mt-8 p-6 space-y-4"></div>
+  </section>
+
+
+
+
+
+  <!-- Quote of the Day -->
+  <section class="quote-section">
+    <h2>Quote of the Day</h2>
+    <div class="quote-box">
+      <p id="quote-text">Click below for a motivational quote</p>
+      <span id="quote-author"></span>
+    </div>
+    <button id="generate-quote">Get Quote</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Practice Coding Problems | Everyday Goals</p>
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Update progress text on slider move
+    document.getElementById("progress").addEventListener("input", function () {
+      document.getElementById("progress-text").textContent = this.value + "% Completed";
+    });
+
+    // Submit goal to Firebase
+    document.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const platform = document.getElementById("platform").value;
+      const topic = document.getElementById("topic").value;
+      const problems = document.getElementById("problems").value;
+      const progress = document.getElementById("progress").value;
+      const notes = document.getElementById("notes").value;
+
+      db.collection("dailyGoals").add({
+        platform: platform,
+        topic: topic,
+        problems: parseInt(problems),
+        progress: parseInt(progress),
+        notes: notes,
+        timestamp: new Date()
+      })
+      .then(() => {
+        alert("Goal Saved to Firebase!");
+      })
+      .catch(error => {
+        console.error("Error saving data: ", error);
+      });
+    });
+
+    // Challenge generator
+    const challengeList = [
+      "Solve 2 easy problems on LeetCode",
+      "Try 1 medium DP problem",
+      "Do 3 HackerRank array challenges",
+      "Practice recursion with 2 problems",
+      "Solve one problem from CodeChef Contests"
+    ];
+
+    document.getElementById("generate-challenge").addEventListener("click", function () {
+      const random = challengeList[Math.floor(Math.random() * challengeList.length)];
+      document.getElementById("challenge-text").textContent = random;
+    });
+
+    // Quote generator
+    const quotes = [
+      { text: "Code is like humor. When you have to explain it, it’s bad.", author: "Cory House" },
+      { text: "Programming isn't about what you know; it’s about what you can figure out.", author: "Chris Pine" },
+      { text: "The best way to get a project done faster is to start sooner.", author: "Jim Highsmith" },
+      { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+      { text: "Experience is the name everyone gives to their mistakes.", author: "Oscar Wilde" }
+    ];
+
+    document.getElementById("generate-quote").addEventListener("click", function () {
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote-text").textContent = `"${random.text}"`;
+      document.getElementById("quote-author").textContent = `— ${random.author}`;
+    });
+  </script>
+
+
+
+
+
+
+
+  <script>
+    async function loadGoals() {
+      const feed = document.getElementById("goalFeed");
+      feed.innerHTML = ""; // Clear previous content
+  
+      const snapshot = await db.collection("dailyGoals").orderBy("timestamp", "desc").get();
+  
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const time = new Date(data.timestamp.toDate()).toLocaleString();
+  
+        const goalHTML = `
+          <div class="bg-white dark:bg-gray-800 p-5 rounded-lg shadow mb-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-green-400"></div>
+              <div class="w-full">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-semibold text-green-700 dark:text-green-300">Daily Goal</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">🗓️ ${time}</p>
+                  </div>
+                </div>
+                <div class="mt-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                  <p><strong>Platform:</strong> ${data.platform}</p>
+                  <p><strong>Topic:</strong> ${data.topic}</p>
+                  <p><strong>Problems:</strong> ${data.problems}</p>
+                  <p><strong>Progress:</strong> ${data.progress}%</p>
+                  ${data.notes ? `<p><strong>Notes:</strong> ${data.notes}</p>` : ""}
+                </div>
+                <div class="flex gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
+                  <button class="hover:text-green-600">✅ Mark Done</button>
+                  <button class="hover:text-green-600">💬 Comment</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+  
+        feed.insertAdjacentHTML("beforeend", goalHTML);
+      });
+    }
+  
+    // Call it when the page loads
+    window.addEventListener("DOMContentLoaded", loadGoals);
+  </script>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Problems</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body> -->
+
+    <!-- Navigation Bar -->
+    <!-- <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Coding Practice</a>
+            <ul class="nav-links">
+                <li><a href="hackerrank.html">HackerRank</a></li>
+                <li><a href="codechef.html">CodeChef</a></li>
+                <li><a href="leetcode.html">LeetCode</a></li>
+            </ul>
+        </div>
+    </nav> -->
+
+    <!-- Header Section -->
+    <!-- <header class="header">
+        <h1>LeetCode Problems</h1>
+        <p>Find LeetCode problems categorized by topic and difficulty.</p>
+        <a href="index.html" class="btn">Back to Home</a>
+    </header> -->
+
+    <!-- Topics Section -->
+    <!-- <section class="topics">
+        <h2>Topics</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Arrays</h3>
+                <p>Current Difficulty Level:</p>
+                <select>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+                <button class="explore-btn">Explore Arrays</button>
+            </div>
+            <div class="card">
+                <h3>Dynamic Programming</h3>
+                <p>Current Difficulty Level:</p>
+                <select>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+                <button class="explore-btn">Explore DP</button>
+            </div>
+            <div class="card">
+                <h3>Graphs</h3>
+                <p>Current Difficulty Level:</p>
+                <select>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+                <button class="explore-btn">Explore Graphs</button>
+            </div>
+
+            
+        </div>
+    </section> -->
+
+
+    <!-- Footer -->
+    <!-- <footer class="footer">
+        <p>© 2025 Practice Coding Problems | LeetCode Section</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetCode Problems</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f3f3f3;
+      color: #333;
+    }
+    header, footer {
+      background-color: #121212;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    .container {
+      padding: 2rem;
+      text-align: center;
+    }
+    .topics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 250px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    select, button {
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+    .features {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .feature-item {
+      background-color: #ffffff;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .feature-item i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #28a745;
+    }
+    .dark-mode-toggle {
+      margin-top: 1rem;
+      cursor: pointer;
+      color: #28a745;
+    }
+    .search-bar {
+      margin-top: 1rem;
+    }
+    .search-bar input {
+      padding: 1rem;
+      width: 600px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LeetCode Problems</h1>
+    <p>Find LeetCode problems categorized by topic and difficulty.</p>
+    <button onclick="window.location.href='index.html'">Back to Home</button>
+    <div class="search-bar">
+      <input type="text" placeholder="Search problems...">
+    </div>
+    <!-- <div class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</div> -->
+  </header>
+
+  <div class="container">
+    <h2>Topics</h2>
+    <div class="topics">
+      <div class="card">
+        <h3>Arrays</h3>
+        <p>Current Difficulty Level:</p>
+        <select title="Select Difficulty Level">
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <br>
+        <button onclick="location.href='array-leetcode.html'">
+          Explore Arrays
+        </button>
+        <p>✅ Progress: 3/10</p>
+      </div>
+      <div class="card">
+        <h3>Dynamic Programming</h3>
+        <p>Current Difficulty Level:</p>
+        <select title="Select Difficulty Level">
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <br>
+        <button>Explore DP</button>
+        <p>✅ Progress: 1/8</p>
+      </div>
+      <div class="card">
+        <h3>Graphs</h3>
+        <p>Current Difficulty Level:</p>
+        <select title="Select Difficulty Level">
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <br>
+        <button>Explore Graphs</button>
+        <p>✅ Progress: 0/5</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <i class="fas fa-bullseye"></i>
+        <h4>Daily Problem</h4>
+        <p>Get a new challenge every day.</p>
+        <a href="DP1.html">
+            <button>Explore Problem</button>
+          </a>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-chart-line"></i>
+        <h4>Progress Tracking</h4>
+        <p>Track your solved problems and mastery level.</p>
+        <a href="PT1.html">
+            <button>Track</button>
+          </a>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-filter"></i>
+        <h4>Advanced Filters</h4>
+        <p>Sort and filter problems by topic, difficulty, or status.</p>
+        <a href="AF1.html">
+            <button>Filter</button>
+          </a>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-user-circle"></i>
+        <h4>User Profile</h4>
+        <p>See your stats, streaks, and earned badges.</p>
+        <a href="UP1.html">
+            <button>Filter</button>
+          </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Practice Coding Problems | LeetCode Section</p>
+  </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      document.querySelector("header").classList.toggle("dark-mode");
+      document.querySelector("footer").classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
